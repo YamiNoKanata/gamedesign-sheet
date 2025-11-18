@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spielkonzept – Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Süße Google-Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #ffe6f3;
+            --pink: #ff8ac2;
+            --pink-dark: #f25ba3;
+            --lilac: #e1c9ff;
+            --bg: #fff5fb;
+            --text: #4a2b3f;
+            --card: #ffffff;
+            --border-soft: #ffd2ec;
+            --shadow-soft: 0 12px 35px rgba(255, 138, 194, 0.25);
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(circle at 10% 20%, #ffe0f7 0, transparent 45%),
+                radial-gradient(circle at 90% 10%, #ffd6f0 0, transparent 50%),
+                radial-gradient(circle at 10% 80%, #fce3ff 0, transparent 50%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 24px auto 48px;
+            padding: 0 16px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: linear-gradient(120deg, var(--pink), var(--lilac));
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            box-shadow: 0 6px 18px rgba(255, 138, 194, 0.4);
+        }
+
+        .badge span {
+            font-size: 1.1rem;
+        }
+
+        h1 {
+            margin: 14px 0 6px;
+            font-size: 2.2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius-xl);
+            padding: 20px 20px 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "✿";
+            position: absolute;
+            right: 18px;
+            top: 12px;
+            font-size: 1.3rem;
+            opacity: 0.12;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-chip {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--pink), var(--lilac));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(242, 91, 163, 0.5);
+        }
+
+        .card-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .card-hint {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 14px;
+            border: 1px solid #ffcde6;
+            background: #fff8fc;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 38px;
+            outline: none;
+            transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        textarea {
+            min-height: 80px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--pink);
+            background: #fff;
+            box-shadow: 0 0 0 2px rgba(255, 138, 194, 0.25);
+        }
+
+        .inline-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px 16px;
+        }
+
+        @media (min-width: 720px) {
+            .inline-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #ffd1f0;
+            background: #fff7fc;
+            font-size: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pill input {
+            accent-color: var(--pink);
+        }
+
+        .small-note {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ffc7ec, transparent);
+            margin: 22px 0 14px;
+            opacity: 0.7;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.75;
+            margin-top: 18px;
+        }
+
+        .footer-note span {
+            font-size: 1.1rem;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            margin-top: 6px;
+            opacity: 0.85;
+        }
+
+        .tagline span {
+            font-size: 1.1rem;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .tiny-input {
+            max-width: 150px;
+        }
+
+        .chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .soft-tag {
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 0.75rem;
+            background: #ffe5f5;
+            border: 1px dashed #ffb7df;
+            opacity: 0.9;
+        }
+
+        #print-button {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #ff8ac2, #e1c9ff);
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 138, 194, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        #image-upload {
+            padding: 12px;
+            background: #fff7fc;
+            border: 1px solid #ffcde6;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        textarea.disabled,
+        textarea.disabled::placeholder,
+        input.disabled,
+        input.disabled::placeholder {
+            border: 1px solid #8b7682;
+            background: #88707e;
+            color: #000000;
+        }
+
+        /*.pill.disabled {
+            background-color: red;
+        }
+
+        .pill.disabled input {
+            accent-color: red;
+        }*/
+
+        .image-preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .image-preview-grid img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 16px;
+            border: 1px solid #ffcde6;
+            padding: 4px;
+            background: #fff8fc;
+            object-fit: cover;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="badge">
+                <span>★</span> Game Design Brief
+            </div>
+            <h1>Spielkonzept – Template</h1>
+            <p class="subtitle" class="no-print">
+                Fülle dieses Formular aus, damit ich dein Traumspiel bauen kann. ₍ᐢ｡ﻌ｡ᐢ₎♡
+            </p>
+            <p class="tagline" class="no-print">
+                <span>✧</span> Tipp: Du kannst das später als PDF drucken oder speichern.
+            </p>
+        </header>
+
+        <form>
+            <!-- 1. Basisinformationen -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">1</div>
+                    <div class="card-title">Basisinformationen</div>
+                </div>
+                <p class="card-hint">Grunddaten zum Spiel – damit klar ist, worum es grob geht.</p>
+
+                <label>Arbeitstitel des Spiels</label>
+                <input type="text" placeholder="z. B. &quot;Moonbun Adventures&quot;">
+
+                <div class="inline-grid">
+                    <div>
+                        <label>Genre</label>
+                        <input type="text" placeholder="z. B. Jump’n’Run, RPG, Puzzle …">
+                    </div>
+                    <div>
+                        <label>Plattform(en)</label>
+                        <input type="text" placeholder="PC, Mobile, Web, Konsole …" class="disabled"
+                            disabled="disabled">
+                    </div>
+                </div>
+
+                <div class="inline-grid">
+                    <div>
+                        <label>Spielmodus</label>
+                        <input type="text" placeholder="Singleplayer, Multiplayer, Koop …" class="disabled"
+                            disabled="disabled">
+                    </div>
+                    <div>
+                        <label>Zielgruppe</label>
+                        <input type="text" placeholder="Alter, Spieler-Typ …" class="disabled" disabled="disabled">
+                    </div>
+                </div>
+
+                <label>Ähnliche Spiele als Referenz</label>
+                <input type="text" placeholder="z. B. Celeste, Hades, Stardew Valley …">
+            </section>
+
+            <!-- 2. Elevator Pitch -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">2</div>
+                    <div class="card-title">Kurze Beschreibung (Elevator Pitch)</div>
+                </div>
+                <p class="card-hint">Beschreibe das Spiel in 2–4 Sätzen. Was macht es besonders?</p>
+                <textarea placeholder="In diesem Spiel steuerst du …"></textarea>
+            </section>
+
+            <!-- 3. Welt & Story -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">3</div>
+                    <div class="card-title">Welt &amp; Story</div>
+                </div>
+
+                <label>Setting (Zeit, Ort, Stimmung)</label>
+                <textarea
+                    placeholder="Sci-Fi in einer Neon-Metropole, gemütliches Fantasy-Dorf, Postapokalypse …"></textarea>
+
+                <label>Hintergrundgeschichte (Kurzfassung)</label>
+                <textarea placeholder="Kurze Story-Zusammenfassung – kein Roman nötig."></textarea>
+
+                <label>Ziel des Spielers</label>
+                <textarea placeholder="Was möchte der Spieler am Ende erreichen?"></textarea>
+            </section>
+
+            <!-- 4. Gameplay & Mechaniken -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">4</div>
+                    <div class="card-title">Gameplay &amp; Spielmechaniken</div>
+                </div>
+
+                <label>Kern-Gameplay (Core Loop)</label>
+                <textarea
+                    placeholder="Was macht der Spieler die meiste Zeit? Kämpfen, Rätsel lösen, farmen …"></textarea>
+
+                <div class="section-divider"></div>
+
+                <div class="inline-grid">
+                    <div>
+                        <label>Steuerung – Bewegung</label>
+                        <textarea placeholder="z. B. WASD, Pfeiltasten, Touch-Swipe …"></textarea>
+                    </div>
+                    <div>
+                        <label>Steuerung – Aktionen</label>
+                        <textarea placeholder="z. B. Space = Springen, Maus = Angriff, E = Interagieren …"></textarea>
+                    </div>
+                </div>
+
+                <label>Sonstige Steuerung / Besonderheiten</label>
+                <textarea placeholder="Gamepad, Controller-Support, Doppelsprung, Dash …"></textarea>
+
+                <div class="section-divider"></div>
+
+                <label>Fortschritt &amp; Entwicklung</label>
+                <textarea placeholder="Levelsystem, XP, Upgrades, Fähigkeiten, Freischaltungen …"></textarea>
+
+                <label>Schwierigkeitsgrad</label>
+                <div class="pill-group">
+                    <label class="pill">
+                        <input type="checkbox"> Einfach
+                    </label>
+                    <label class="pill">
+                        <input type="checkbox"> Mittel
+                    </label>
+                    <label class="pill">
+                        <input type="checkbox"> Schwer
+                    </label>
+                    <label class="pill">
+                        <input type="checkbox"> Dynamisch (passt sich an)
+                    </label>
+                </div>
+                <textarea placeholder="Beschreibung, wie sich der Schwierigkeitsgrad anfühlt …"></textarea>
+            </section>
+
+            <!-- 5. Charaktere -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">5</div>
+                    <div class="card-title">Charaktere</div>
+                </div>
+
+                <label>Spielercharakter(e)</label>
+                <textarea placeholder="Name, Fähigkeiten, Besonderheiten …"></textarea>
+
+                <label>Wichtige NPCs</label>
+                <textarea placeholder="- Name – Rolle&#10;- Name – Rolle"></textarea>
+
+                <label>Gegner / Monster</label>
+                <textarea placeholder="Typen, Verhalten, Stärken &amp; Schwächen …"></textarea>
+            </section>
+
+            <!-- 6. Level / Weltaufbau -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">6</div>
+                    <div class="card-title">Level &amp; Weltaufbau</div>
+                </div>
+
+                <label>Struktur der Welt</label>
+                <div class="pill-group">
+                    <label class="pill"><input type="checkbox"> Einzelne Level</label>
+                    <label class="pill"><input type="checkbox"> Offene Welt</label>
+                    <label class="pill"><input type="checkbox"> Hub + Missionen</label>
+                    <label class="pill"><input type="checkbox"> Sonstiges</label>
+                </div>
+                <textarea placeholder="Kurz beschreiben, wie die Welt aufgebaut ist …"></textarea>
+
+                <label>Anzahl &amp; Art der Level (grob)</label>
+                <textarea placeholder="- Level 1 – …&#10;- Level 2 – …&#10;- Level 3 – …"></textarea>
+
+                <label>Rätsel / Herausforderungen / Bosse</label>
+                <textarea placeholder="Besondere Mechaniken, Bosskämpfe, Hindernisse …"></textarea>
+            </section>
+
+            <!-- 7. Grafik & Stil -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">7</div>
+                    <div class="card-title">Grafik &amp; Stil</div>
+                </div>
+
+                <label>Stilrichtung</label>
+                <div class="pill-group">
+                    <label class="pill"><input type="checkbox"> Pixel-Art</label>
+                    <label class="pill"><input type="checkbox"> Cartoon / Comic</label>
+                    <label class="pill"><input type="checkbox"> Realistisch</label>
+                    <label class="pill"><input type="checkbox"> Low-Poly</label>
+                    <label class="pill"><input type="checkbox"> Schwarz/Weiß / Minimal</label>
+                    <label class="pill"><input type="checkbox"> Sonstiges</label>
+                </div>
+
+                <label>Perspektive</label>
+                <div class="pill-group">
+                    <label class="pill"><input type="checkbox"> 2D (Side-Scroller)</label>
+                    <label class="pill"><input type="checkbox"> 2D (Top-Down)</label>
+                    <label class="pill"><input type="checkbox"> Isometrisch</label>
+                    <label class="pill"><input type="checkbox"> 3D First-Person</label>
+                    <label class="pill"><input type="checkbox"> 3D Third-Person</label>
+                </div>
+
+                <label>Besondere Wünsche (Farben, UI, Stimmung)</label>
+                <textarea placeholder="Neon, düster, cozy, super bunt, pastel kawaii …"></textarea>
+            </section>
+
+            <!-- 8. Sound & Musik -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">8</div>
+                    <div class="card-title">Sound &amp; Musik</div>
+                </div>
+
+                <label>Musikstil</label>
+                <textarea placeholder="Chiptune, orchestral, elektronisch, Lo-Fi …" class="disabled"
+                    disabled="disabled"></textarea>
+
+                <label>Wichtige Soundeffekte</label>
+                <textarea placeholder="Treffer, Sprung, Menü-Klicks, Ambient-Sounds …" class="disabled"
+                    disabled="disabled"></textarea>
+
+                <label>Sprachausgabe</label>
+                <div class="pill-group">
+                    <label class="pill" class="disabled"><input type="checkbox" disabled="disabled" checked>
+                        Keine</label>
+                    <label class="pill" class="disabled"><input type="checkbox" disabled="disabled"> Nur Geräusche /
+                        Laute</label>
+                    <label class="pill" class="disabled"><input type="checkbox" disabled="disabled"> Kurze
+                        Voice-Lines</label>
+                    <label class="pill" class="disabled"><input type="checkbox" disabled="disabled"> Voll
+                        vertont</label>
+                </div>
+            </section>
+
+            <!-- 9. UI -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">9</div>
+                    <div class="card-title">Benutzeroberfläche (UI)</div>
+                </div>
+
+                <label>Was soll angezeigt werden?</label>
+                <textarea placeholder="HP, Energie, Inventar, Minimap, Questlog …"></textarea>
+
+                <label>Menüs (Start, Pause, Einstellungen)</label>
+                <textarea placeholder="Welche Menüs sind wichtig, was sollen sie können?"></textarea>
+            </section>
+
+            <!-- 10. Technik -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">10</div>
+                    <div class="card-title">Technische Wünsche / Einschränkungen</div>
+                </div>
+
+                <div class="inline-grid">
+                    <div>
+                        <label>Zielplattform</label>
+                        <input type="text" placeholder="z. B. nur Windows, Browser, Android …" class="disabled"
+                            disabled="disabled">
+                    </div>
+                    <div>
+                        <label>Offline / Online</label>
+                        <input type="text" placeholder="Nur offline, Online-Coop, Always-Online …" class="disabled"
+                            disabled="disabled">
+                    </div>
+                </div>
+
+                <label>Maximale Dateigröße / Downloadgröße</label>
+                <input type="text" placeholder="z. B. &lt; 500 MB" class="disabled" disabled="disabled">
+
+                <label>Engine-Wünsche</label>
+                <input type="text" placeholder="Unity, Godot, Unreal, Web-only, egal …" class="disabled"
+                    disabled="disabled">
+            </section>
+
+            <!-- 11. Monetarisierung -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">11</div>
+                    <div class="card-title">Monetarisierung (falls relevant)</div>
+                </div>
+
+                <div class="pill-group">
+                    <label class="pill"><input type="checkbox" disabled> Komplett kostenlos</label>
+                    <label class="pill"><input type="checkbox" disabled> Einmaliger Kaufpreis</label>
+                    <label class="pill"><input type="checkbox" disabled> In-Game-Käufe</label>
+                    <label class="pill"><input type="checkbox" disabled> Werbung</label>
+                    <label class="pill"><input type="checkbox" disabled> Sonstiges</label>
+                </div>
+                <textarea placeholder="Details zu Preisen, Fairness, optionalen Käufen …" class="disabled"
+                    disabled="disabled"></textarea>
+            </section>
+
+            <!-- 12. Must-Haves / Nice-to-Haves -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">12</div>
+                    <div class="card-title">Must-Haves &amp; Nice-to-Haves</div>
+                </div>
+
+                <label>Dinge, die auf jeden Fall drin sein MÜSSEN</label>
+                <textarea placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+
+                <label>Dinge, die nur „nice to have“ sind</label>
+                <textarea placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+            </section>
+
+            <!-- 13. Zeit & Umfang -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">13</div>
+                    <div class="card-title">Zeitvorstellung &amp; Umfang</div>
+                </div>
+
+                <label>Umfang des Projekts</label>
+                <div class="pill-group">
+                    <label class="pill"><input type="checkbox" disabled checked> sehr klein (1–2 Tage)</label>
+                    <label class="pill"><input type="checkbox" disabled> klein (ein paar Wochen)</label>
+                    <label class="pill"><input type="checkbox" disabled> mittel (mehrere Monate)</label>
+                    <label class="pill"><input type="checkbox" disabled> egal, Hauptsache gut</label>
+                </div>
+
+                <label>Wunsch-Datum oder grobe Deadline</label>
+                <input type="text" placeholder="Datum oder Zeitraum eintragen …" class="disabled" disabled="disabled">
+            </section>
+
+            <!-- 14. Sonstiges -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-chip">14</div>
+                    <div class="card-title">Sonstige Notizen / Ideen</div>
+                </div>
+
+                <textarea placeholder="Links, Referenz-Spiele, Skizzen-Beschreibungen, verrückte Ideen …"></textarea>
+
+                <label style="margin-top: 14px;" class="no-print">Bilder / Referenzen hochladen</label>
+                <input id="image-upload" type="file" accept="image/*" multiple class="no-print">
+            </section>
+
+            <!-- 14. Sonstiges -->
+            <section class="card">
+                <div id="image-preview" class="image-preview-grid"></div>
+            </section>
+
+            <p class="footer-note" class="no-print">
+                <span>♡</span> Fertig? Speichere das Formular mit dem Button unten als PDF. <span>♡</span>
+            </p>
+
+            <div style="text-align:center; margin-top: 14px;">
+                <button type="button" onclick="window.print()" onmouseover="this.style.transform='scale(1.04)'"
+                    onmouseout="this.style.transform='scale(1)'" id="print-button" class="no-print">
+                    ♡ Als PDF speichern ♡
+                </button>
+            </div>
+        </form>
+
+    </div>
+    <script>
+        const fileInput = document.getElementById('image-upload');
+        const previewContainer = document.getElementById('image-preview');
+
+        if (fileInput && previewContainer) {
+            fileInput.addEventListener('change', () => {
+                // alten Inhalt leeren
+                previewContainer.innerHTML = '';
+
+                const files = Array.from(fileInput.files || []);
+
+                files.forEach(file => {
+                    if (!file.type.startsWith('image/')) return;
+
+                    const img = document.createElement('img');
+                    img.alt = file.name;
+
+                    // Variante 1: URL.createObjectURL (einfach)
+                    img.src = URL.createObjectURL(file);
+
+                    // Bild in die Vorschau einfügen
+                    previewContainer.appendChild(img);
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
